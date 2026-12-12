@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://achados-filipe-importados.vercel.app/sitemap.xml
