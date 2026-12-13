@@ -130,23 +130,39 @@
       c.classList.toggle("ativo", c.getAttribute("data-keyword") === keyword);
     });
     carregando();
-    fetch(API + "?keyword=" + encodeURIComponent(keyword) + "&limit=20")
-      .then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        return r.json();
-      })
-      .then(function (dados) {
-        var ofertas = (dados && dados.offers) || [];
-        var html = ofertas.map(card).join("");
-        if (!html) { falhou(); return; }
-        grade.innerHTML = html;
-        erro.hidden = true;
-        var quando = dados.updatedAt ? new Date(dados.updatedAt) : null;
-        conferido.textContent = quando && !isNaN(quando)
-          ? "Preços conferidos às " + quando.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
-          : "";
-      })
-      .catch(falhou);
+    // A Shopee às vezes demora na primeira chamada: tenta de novo
+    // sozinho (até 3 vezes no total, ~2s entre elas) mantendo o
+    // shimmer, antes de mostrar a caixa de erro.
+    var tentativasRestantes = 2;
+    function tentar() {
+      fetch(API + "?keyword=" + encodeURIComponent(keyword) + "&limit=20")
+        .then(function (r) {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
+        .then(function (dados) {
+          if (atual !== keyword) return;
+          var ofertas = (dados && dados.offers) || [];
+          var html = ofertas.map(card).join("");
+          if (!html) throw new Error("sem ofertas");
+          grade.innerHTML = html;
+          erro.hidden = true;
+          var quando = dados.updatedAt ? new Date(dados.updatedAt) : null;
+          conferido.textContent = quando && !isNaN(quando)
+            ? "Preços conferidos às " + quando.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+            : "";
+        })
+        .catch(function () {
+          if (atual !== keyword) return;
+          if (tentativasRestantes > 0) {
+            tentativasRestantes--;
+            setTimeout(tentar, 2000);
+          } else {
+            falhou();
+          }
+        });
+    }
+    tentar();
   }
 
   chips.forEach(function (c) {
