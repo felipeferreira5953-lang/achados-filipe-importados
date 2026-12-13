@@ -44,6 +44,10 @@
     <button type="button" class="chip" data-keyword="utilidades casa">Casa</button>
   </nav>
   <div id="grade" class="grade" aria-live="polite"></div>
+  <div class="ver-mais-wrap">
+    <button type="button" id="ver-mais" class="ver-mais" hidden>Ver mais ofertas</button>
+    <p id="fim-achados" class="fim-achados" hidden>Você viu todas as ofertas dessa categoria por agora 🐼</p>
+  </div>
   <div id="erro" class="erro" hidden>
     <p>Ops, não consegui carregar os achados agora. Pode ser a conexão ou a Shopee fora do ar por um instante.</p>
     <button type="button" id="tentar">Tentar de novo</button>
@@ -56,8 +60,14 @@
   var grade = document.getElementById("grade");
   var erro = document.getElementById("erro");
   var conferido = document.getElementById("conferido");
+  var verMais = document.getElementById("ver-mais");
+  var fimAchados = document.getElementById("fim-achados");
   var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
   var atual = "ofertas";
+  var pagina = 1;
+  var vistos = {};
+  var buscando = false;
+  var rodada = 0;
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -89,13 +99,24 @@
     }
     grade.innerHTML = html;
     erro.hidden = true;
+    verMais.hidden = true;
+    fimAchados.hidden = true;
     conferido.textContent = "Carregando achados...";
   }
 
   function falhou() {
     grade.innerHTML = "";
     conferido.textContent = "";
+    verMais.hidden = true;
+    fimAchados.hidden = true;
     erro.hidden = false;
+  }
+
+  function atualizarBotao(temMais) {
+    verMais.hidden = !temMais;
+    verMais.disabled = false;
+    verMais.textContent = "Ver mais ofertas";
+    fimAchados.hidden = temMais;
   }
 
   function card(o) {
@@ -124,51 +145,92 @@
       "</div></article>";
   }
 
-  function buscar(keyword) {
-    atual = keyword;
-    chips.forEach(function (c) {
-      c.classList.toggle("ativo", c.getAttribute("data-keyword") === keyword);
-    });
-    carregando();
+  function buscarPagina(pag, acrescentar) {
+    var keyword = atual;
+    var minhaRodada = rodada;
+    buscando = true;
+    if (acrescentar) {
+      verMais.disabled = true;
+      verMais.textContent = "Carregando...";
+    }
     // A Shopee às vezes demora na primeira chamada: tenta de novo
-    // sozinho (até 3 vezes no total, ~2s entre elas) mantendo o
-    // shimmer, antes de mostrar a caixa de erro.
+    // sozinho (até 3 vezes no total, ~2s entre elas) antes de
+    // desistir. Na página 1 mantém o shimmer; no "Ver mais"
+    // mantém os cards já exibidos.
     var tentativasRestantes = 2;
     function tentar() {
-      fetch(API + "?keyword=" + encodeURIComponent(keyword) + "&limit=20")
+      fetch(API + "?keyword=" + encodeURIComponent(keyword) +
+            "&limit=20&page=" + pag)
         .then(function (r) {
           if (!r.ok) throw new Error("HTTP " + r.status);
           return r.json();
         })
         .then(function (dados) {
-          if (atual !== keyword) return;
+          if (minhaRodada !== rodada) return;
           var ofertas = (dados && dados.offers) || [];
-          var html = ofertas.map(card).join("");
-          if (!html) throw new Error("sem ofertas");
-          grade.innerHTML = html;
+          var novos = ofertas.filter(function (o) {
+            if (!o || o.itemId == null || vistos[o.itemId]) return false;
+            vistos[o.itemId] = true;
+            return true;
+          });
+          var html = novos.map(card).join("");
+          if (!acrescentar && !html) throw new Error("sem ofertas");
+          if (acrescentar) {
+            grade.insertAdjacentHTML("beforeend", html);
+          } else {
+            grade.innerHTML = html;
+          }
+          pagina = pag;
+          buscando = false;
           erro.hidden = true;
+          var temMais = dados && typeof dados.hasNextPage === "boolean"
+            ? dados.hasNextPage
+            : ofertas.length >= 20;
+          atualizarBotao(temMais);
           var quando = dados.updatedAt ? new Date(dados.updatedAt) : null;
           conferido.textContent = quando && !isNaN(quando)
             ? "Preços conferidos às " + quando.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
             : "";
         })
         .catch(function () {
-          if (atual !== keyword) return;
+          if (minhaRodada !== rodada) return;
           if (tentativasRestantes > 0) {
             tentativasRestantes--;
             setTimeout(tentar, 2000);
           } else {
-            falhou();
+            buscando = false;
+            if (acrescentar) {
+              // Mantém os cards e devolve o botão pra tentar de novo.
+              atualizarBotao(true);
+            } else {
+              falhou();
+            }
           }
         });
     }
     tentar();
   }
 
+  function buscar(keyword) {
+    atual = keyword;
+    rodada++;
+    pagina = 1;
+    vistos = {};
+    chips.forEach(function (c) {
+      c.classList.toggle("ativo", c.getAttribute("data-keyword") === keyword);
+    });
+    carregando();
+    buscarPagina(1, false);
+  }
+
   chips.forEach(function (c) {
     c.addEventListener("click", function () {
       buscar(c.getAttribute("data-keyword"));
     });
+  });
+  verMais.addEventListener("click", function () {
+    if (buscando) return;
+    buscarPagina(pagina + 1, true);
   });
   document.getElementById("tentar").addEventListener("click", function () {
     buscar(atual);
