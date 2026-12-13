@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achados Shopee — Filipe Importados</title>
+<meta name="description" content="Achados do dia na Shopee garimpados pelo panda da Filipe Importados: fones, smartwatch, perfumes, tênis e utilidades pra casa, com preço conferido.">
+<meta property="og:title" content="Achados Shopee — Filipe Importados">
+<meta property="og:description" content="Achados do dia na Shopee garimpados pelo panda da Filipe Importados: fones, smartwatch, perfumes, tênis e utilidades pra casa, com preço conferido.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://achados-filipe-importados.vercel.app/icon-512.png">
+<meta property="og:url" content="https://achados-filipe-importados.vercel.app/achados-shopee.html">
+<link rel="canonical" href="https://achados-filipe-importados.vercel.app/achados-shopee.html">
+<link rel="stylesheet" href="/style.css">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Achados Filipe">
+<meta name="theme-color" content="#0b5ed7">
+<meta name="google-site-verification" content="laFb06G8_-N6-DROWVe5obwoszBXbU0psA1K43wgLec" />
+</head>
+<body>
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="/"><img src="/icon-512.png" alt="Panda, mascote da Filipe Importados">Achados <span>Filipe Importados</span></a>
+    <a class="btn btn-pequeno" href="https://filipe-importados.vercel.app" target="_blank" rel="noopener">Ir pra loja</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="achados-hero">
+    <img class="panda" src="/icon-512.png" alt="Panda, mascote da Filipe Importados">
+    <h1>Achados Shopee</h1>
+    <p>O panda garimpou as ofertas do momento na Shopee pra você: fone, smartwatch, perfume, tênis e utilidades pra casa, sempre com o preço conferido.</p>
+  </div>
+  <p class="aviso"><strong>Transparência:</strong> Links de afiliado: comprando por eles, você paga o mesmo preço e eu ganho uma comissão da Shopee. Preços conferidos na hora indicada e podem mudar.</p>
+  <nav class="chips" aria-label="Categorias de achados">
+    <button type="button" class="chip ativo" data-keyword="ofertas">Ofertas do dia</button>
+    <button type="button" class="chip" data-keyword="fone bluetooth">Fones</button>
+    <button type="button" class="chip" data-keyword="smartwatch">Smartwatch</button>
+    <button type="button" class="chip" data-keyword="perfume">Perfumes</button>
+    <button type="button" class="chip" data-keyword="tenis">Tênis</button>
+    <button type="button" class="chip" data-keyword="utilidades casa">Casa</button>
+  </nav>
+  <div id="grade" class="grade" aria-live="polite"></div>
+  <div id="erro" class="erro" hidden>
+    <p>Ops, não consegui carregar os achados agora. Pode ser a conexão ou a Shopee fora do ar por um instante.</p>
+    <button type="button" id="tentar">Tentar de novo</button>
+  </div>
+  <p id="conferido" class="conferido"></p>
+</div>
+<script>
+(function () {
+  var API = "https://filipeimportados.vercel.app/api/achados";
+  var grade = document.getElementById("grade");
+  var erro = document.getElementById("erro");
+  var conferido = document.getElementById("conferido");
+  var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var atual = "ofertas";
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function preco(v) {
+    var n = parseFloat(v);
+    if (!isFinite(n)) return "";
+    return n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  }
+
+  function vendidos(v) {
+    var n = Number(v);
+    if (!isFinite(n) || n <= 0) return "";
+    if (n >= 1000) {
+      var mil = (n / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 });
+      return mil + " mil vendidos";
+    }
+    return n + " vendidos";
+  }
+
+  function carregando() {
+    var html = "";
+    for (var i = 0; i < 6; i++) {
+      html += '<div class="shimmer" aria-hidden="true"><div class="bloco foto-fake"></div>' +
+        '<div class="bloco linha"></div><div class="bloco linha curta"></div></div>';
+    }
+    grade.innerHTML = html;
+    erro.hidden = true;
+    conferido.textContent = "Carregando achados...";
+  }
+
+  function falhou() {
+    grade.innerHTML = "";
+    conferido.textContent = "";
+    erro.hidden = false;
+  }
+
+  function card(o) {
+    var link = /^https:\/\//.test(o.offerLink || "") ? o.offerLink : "";
+    if (!link) return "";
+    var desconto = Number(o.discountRate);
+    var selo = isFinite(desconto) && desconto > 0
+      ? '<span class="selo">-' + Math.round(desconto) + '%</span>' : "";
+    var foto = /^https:\/\//.test(o.imageUrl || "")
+      ? '<img class="foto" src="' + esc(o.imageUrl) + '" alt="' + esc(o.name) + '" loading="lazy" onerror="this.style.visibility=\'hidden\'">'
+      : '<div class="foto"></div>';
+    var meta = [];
+    var nota = parseFloat(o.ratingStar);
+    if (isFinite(nota) && nota > 0) meta.push("★ " + nota.toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+    var vend = vendidos(o.sales);
+    if (vend) meta.push(vend);
+    var min = parseFloat(o.priceMin), max = parseFloat(o.priceMax);
+    var faixa = isFinite(min) && isFinite(max) && max > min
+      ? "<small>a partir de</small>" : "";
+    return '<article class="oferta">' + selo + foto +
+      '<div class="info">' +
+      '<p class="nome">' + esc(o.name) + "</p>" +
+      (meta.length ? '<p class="meta">' + esc(meta.join(" · ")) + "</p>" : "") +
+      '<p class="preco">' + faixa + esc(preco(o.priceMin)) + "</p>" +
+      '<a class="btn-shopee" href="' + esc(link) + '" target="_blank" rel="nofollow sponsored noopener">Ver na Shopee</a>' +
+      "</div></article>";
+  }
+
+  function buscar(keyword) {
+    atual = keyword;
+    chips.forEach(function (c) {
+      c.classList.toggle("ativo", c.getAttribute("data-keyword") === keyword);
+    });
+    carregando();
+    fetch(API + "?keyword=" + encodeURIComponent(keyword) + "&limit=20")
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (dados) {
+        var ofertas = (dados && dados.offers) || [];
+        var html = ofertas.map(card).join("");
+        if (!html) { falhou(); return; }
+        grade.innerHTML = html;
+        erro.hidden = true;
+        var quando = dados.updatedAt ? new Date(dados.updatedAt) : null;
+        conferido.textContent = quando && !isNaN(quando)
+          ? "Preços conferidos às " + quando.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+          : "";
+      })
+      .catch(falhou);
+  }
+
+  chips.forEach(function (c) {
+    c.addEventListener("click", function () {
+      buscar(c.getAttribute("data-keyword"));
+    });
+  });
+  document.getElementById("tentar").addEventListener("click", function () {
+    buscar(atual);
+  });
+
+  buscar(atual);
+})();
+</script>
+
+<footer>
+  <div class="wrap">
+    Achados Filipe Importados — reviews honestas dos produtos da <a href="https://filipe-importados.vercel.app" target="_blank" rel="noopener">Filipe Importados</a> · <a href="https://wa.me/5581998028998" target="_blank" rel="noopener">Falar no WhatsApp</a>.<br>
+    Preços e disponibilidade podem mudar: confira o valor atual na página do produto.
+  </div>
+</footer>
+</body>
+</html>
