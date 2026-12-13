@@ -63,11 +63,14 @@
   var verMais = document.getElementById("ver-mais");
   var fimAchados = document.getElementById("fim-achados");
   var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  var LIMITE = 30;
   var atual = "ofertas";
   var pagina = 1;
   var vistos = {};
-  var buscando = false;
   var rodada = 0;
+  var preBusca = null;
+  var requisicaoAtual = null;
+  var carregandoMais = false;
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -145,73 +148,119 @@
       "</div></article>";
   }
 
-  function buscarPagina(pag, acrescentar) {
-    var keyword = atual;
-    var minhaRodada = rodada;
-    buscando = true;
-    if (acrescentar) {
-      verMais.disabled = true;
-      verMais.textContent = "Carregando...";
+  function temMaisOfertas(dados) {
+    if (dados && typeof dados.hasNextPage === "boolean") {
+      return dados.hasNextPage;
     }
-    // A Shopee às vezes demora na primeira chamada: tenta de novo
-    // sozinho (até 3 vezes no total, ~2s entre elas) antes de
-    // desistir. Na página 1 mantém o shimmer; no "Ver mais"
-    // mantém os cards já exibidos.
+    return ((dados && dados.offers) || []).length >= LIMITE;
+  }
+
+  function esperar(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  // Busca uma página com repetição automática: a Shopee às vezes
+  // demora, então tenta até 3 vezes no total (~2s entre elas).
+  function buscarDados(keyword, pag, minhaRodada, controlador) {
     var tentativasRestantes = 2;
     function tentar() {
-      fetch(API + "?keyword=" + encodeURIComponent(keyword) +
-            "&limit=20&page=" + pag)
+      if (minhaRodada !== rodada) {
+        return Promise.reject(new Error("categoria trocou"));
+      }
+      return fetch(API + "?keyword=" + encodeURIComponent(keyword) +
+            "&limit=" + LIMITE + "&page=" + pag,
+            { signal: controlador.signal })
         .then(function (r) {
           if (!r.ok) throw new Error("HTTP " + r.status);
           return r.json();
         })
         .then(function (dados) {
-          if (minhaRodada !== rodada) return;
           var ofertas = (dados && dados.offers) || [];
-          var novos = ofertas.filter(function (o) {
-            if (!o || o.itemId == null || vistos[o.itemId]) return false;
-            vistos[o.itemId] = true;
-            return true;
+          var validas = ofertas.filter(function (o) {
+            return o && /^https:\/\//.test(o.offerLink || "");
           });
-          var html = novos.map(card).join("");
-          if (!acrescentar && !html) throw new Error("sem ofertas");
-          if (acrescentar) {
-            grade.insertAdjacentHTML("beforeend", html);
-          } else {
-            grade.innerHTML = html;
-          }
-          pagina = pag;
-          buscando = false;
-          erro.hidden = true;
-          var temMais = dados && typeof dados.hasNextPage === "boolean"
-            ? dados.hasNextPage
-            : ofertas.length >= 20;
-          atualizarBotao(temMais);
-          var quando = dados.updatedAt ? new Date(dados.updatedAt) : null;
-          conferido.textContent = quando && !isNaN(quando)
-            ? "Preços conferidos às " + quando.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
-            : "";
+          if (pag === 1 && !validas.length) throw new Error("sem ofertas");
+          return dados;
         })
-        .catch(function () {
-          if (minhaRodada !== rodada) return;
+        .catch(function (err) {
+          if (minhaRodada !== rodada ||
+              (err && err.name === "AbortError")) throw err;
           if (tentativasRestantes > 0) {
             tentativasRestantes--;
-            setTimeout(tentar, 2000);
-          } else {
-            buscando = false;
-            if (acrescentar) {
-              // Mantém os cards e devolve o botão pra tentar de novo.
-              atualizarBotao(true);
-            } else {
-              falhou();
-            }
+            return esperar(2000).then(tentar);
           }
+          throw err;
         });
     }
-    tentar();
+    return tentar();
+  }
+
+  function novaRequisicao(keyword, pag, minhaRodada) {
+    var controlador = window.AbortController
+      ? new AbortController()
+      : { signal: undefined, abort: function () {} };
+    var req = {
+      keyword: keyword, pagina: pag, rodada: minhaRodada,
+      controlador: controlador, dados: null,
+      pronta: false, falhou: false, promessa: null
+    };
+    req.promessa = buscarDados(keyword, pag, minhaRodada, controlador)
+      .then(function (dados) {
+        req.dados = dados;
+        req.pronta = true;
+        return dados;
+      }, function (err) {
+        req.falhou = true;
+        throw err;
+      });
+    // Evita erro não tratado se ninguém clicar em "Ver mais".
+    req.promessa.catch(function () {});
+    return req;
+  }
+
+  function renderizar(dados, pag, acrescentar) {
+    var ofertas = (dados && dados.offers) || [];
+    var novos = ofertas.filter(function (o) {
+      if (!o || o.itemId == null || vistos[o.itemId]) return false;
+      vistos[o.itemId] = true;
+      return true;
+    });
+    var html = novos.map(card).join("");
+    if (acrescentar) {
+      grade.insertAdjacentHTML("beforeend", html);
+    } else {
+      grade.innerHTML = html;
+    }
+    pagina = pag;
+    erro.hidden = true;
+    var temMais = temMaisOfertas(dados);
+    atualizarBotao(temMais);
+    var quando = dados.updatedAt ? new Date(dados.updatedAt) : null;
+    conferido.textContent = quando && !isNaN(quando)
+      ? "Preços conferidos às " + quando.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+      : "";
+    return temMais;
+  }
+
+  // Assim que uma página aparece, já busca a próxima em segundo
+  // plano: o clique em "Ver mais" só acrescenta os cards.
+  function agendarPreBusca(temMais) {
+    preBusca = null;
+    if (!temMais) return;
+    preBusca = novaRequisicao(atual, pagina + 1, rodada);
+  }
+
+  function cancelarRequisicoes() {
+    if (preBusca) { preBusca.controlador.abort(); preBusca = null; }
+    if (requisicaoAtual) {
+      requisicaoAtual.controlador.abort();
+      requisicaoAtual = null;
+    }
+    carregandoMais = false;
   }
 
   function buscar(keyword) {
+    cancelarRequisicoes();
     atual = keyword;
     rodada++;
     pagina = 1;
@@ -220,7 +269,60 @@
       c.classList.toggle("ativo", c.getAttribute("data-keyword") === keyword);
     });
     carregando();
-    buscarPagina(1, false);
+    var minhaRodada = rodada;
+    var req = novaRequisicao(keyword, 1, minhaRodada);
+    requisicaoAtual = req;
+    req.promessa.then(function (dados) {
+      if (minhaRodada !== rodada) return;
+      requisicaoAtual = null;
+      agendarPreBusca(renderizar(dados, 1, false));
+    }).catch(function () {
+      if (minhaRodada !== rodada) return;
+      requisicaoAtual = null;
+      falhou();
+    });
+  }
+
+  function concluirVerMais(dados, pag, minhaRodada) {
+    if (minhaRodada !== rodada) return;
+    carregandoMais = false;
+    requisicaoAtual = null;
+    agendarPreBusca(renderizar(dados, pag, true));
+  }
+
+  function buscarMais() {
+    if (carregandoMais) return;
+    var minhaRodada = rodada;
+    var pag = pagina + 1;
+    var req = null;
+    if (preBusca && preBusca.keyword === atual &&
+        preBusca.pagina === pag && preBusca.rodada === minhaRodada &&
+        !preBusca.falhou) {
+      req = preBusca;
+      preBusca = null;
+      if (req.pronta && req.dados) {
+        // Pré-busca pronta: acrescenta na hora, sem esperar rede.
+        concluirVerMais(req.dados, pag, minhaRodada);
+        return;
+      }
+      // Pré-busca ainda em andamento: aproveita a mesma requisição.
+    } else {
+      if (preBusca) { preBusca.controlador.abort(); preBusca = null; }
+      req = novaRequisicao(atual, pag, minhaRodada);
+    }
+    carregandoMais = true;
+    requisicaoAtual = req;
+    verMais.disabled = true;
+    verMais.textContent = "Carregando...";
+    req.promessa.then(function (dados) {
+      concluirVerMais(dados, pag, minhaRodada);
+    }).catch(function () {
+      if (minhaRodada !== rodada) return;
+      carregandoMais = false;
+      requisicaoAtual = null;
+      // Mantém os cards e devolve o botão pra tentar de novo.
+      atualizarBotao(true);
+    });
   }
 
   chips.forEach(function (c) {
@@ -228,10 +330,7 @@
       buscar(c.getAttribute("data-keyword"));
     });
   });
-  verMais.addEventListener("click", function () {
-    if (buscando) return;
-    buscarPagina(pagina + 1, true);
-  });
+  verMais.addEventListener("click", buscarMais);
   document.getElementById("tentar").addEventListener("click", function () {
     buscar(atual);
   });
