@@ -506,18 +506,71 @@ ACHADOS_CONTENT = """
     return new Promise(function (resolve) { setTimeout(resolve, ms); });
   }
 
+  // Cache da última resposta boa por categoria: se a Shopee/rede
+  // falhar, mostra as ofertas guardadas com aviso honesto em vez
+  // da tela de erro. Erro só aparece se nunca houve cache.
+  var CACHE_PREFIXO = "achados-cache-v1:";
+  function lerCache(keyword) {
+    try {
+      var bruto = window.localStorage.getItem(CACHE_PREFIXO + keyword);
+      if (!bruto) return null;
+      var dados = JSON.parse(bruto);
+      var ofertas = (dados && dados.offers) || [];
+      var validas = ofertas.filter(function (o) {
+        return o && /^https:\/\//.test(o.offerLink || "");
+      });
+      return validas.length ? dados : null;
+    } catch (e) { return null; }
+  }
+  function salvarCache(keyword, dados) {
+    try {
+      var copia = JSON.parse(JSON.stringify(dados));
+      (copia.offers || []).forEach(function (o) {
+        delete o.commissionRate;
+        delete o.commission;
+      });
+      window.localStorage.setItem(CACHE_PREFIXO + keyword,
+        JSON.stringify(copia));
+    } catch (e) { /* sem espaço/sem permissão: segue sem cache */ }
+  }
+  function horaConferido(dados) {
+    var quando = dados && dados.updatedAt ? new Date(dados.updatedAt) : null;
+    return quando && !isNaN(quando)
+      ? quando.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
+      : "";
+  }
+
   // Busca uma página com repetição automática: a Shopee às vezes
-  // demora, então tenta até 3 vezes no total (~2s entre elas).
+  // demora, então tenta até 3 vezes, com espera crescente (2s, 5s)
+  // e timeout generoso por tentativa (25s) sem travar a página.
   function buscarDados(keyword, pag, minhaRodada, controlador) {
-    var tentativasRestantes = 2;
+    var esperas = [2000, 5000];
+    var tentativa = 0;
     function tentar() {
       if (minhaRodada !== rodada) {
         return Promise.reject(new Error("categoria trocou"));
       }
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = null;
+      var aoAbortarPai = null;
+      if (ctrl) {
+        timer = setTimeout(function () { ctrl.abort(); }, 25000);
+        if (controlador.signal && controlador.signal.addEventListener) {
+          aoAbortarPai = function () { ctrl.abort(); };
+          controlador.signal.addEventListener("abort", aoAbortarPai);
+        }
+      }
+      function limpar() {
+        if (timer) clearTimeout(timer);
+        if (aoAbortarPai && controlador.signal.removeEventListener) {
+          controlador.signal.removeEventListener("abort", aoAbortarPai);
+        }
+      }
       return fetch(API + "?keyword=" + encodeURIComponent(keyword) +
             "&limit=" + LIMITE + "&page=" + pag,
-            { signal: controlador.signal })
+            { signal: ctrl ? ctrl.signal : controlador.signal })
         .then(function (r) {
+          limpar();
           if (!r.ok) throw new Error("HTTP " + r.status);
           return r.json();
         })
@@ -527,14 +580,16 @@ ACHADOS_CONTENT = """
             return o && /^https:\/\//.test(o.offerLink || "");
           });
           if (pag === 1 && !validas.length) throw new Error("sem ofertas");
+          if (pag === 1) salvarCache(keyword, dados);
           return dados;
         })
         .catch(function (err) {
+          limpar();
           if (minhaRodada !== rodada ||
-              (err && err.name === "AbortError")) throw err;
-          if (tentativasRestantes > 0) {
-            tentativasRestantes--;
-            return esperar(2000).then(tentar);
+              (controlador.signal && controlador.signal.aborted)) throw err;
+          if (tentativa < esperas.length) {
+            var espera = esperas[tentativa++];
+            return esperar(espera).then(tentar);
           }
           throw err;
         });
@@ -565,7 +620,7 @@ ACHADOS_CONTENT = """
     return req;
   }
 
-  function renderizar(dados, pag, acrescentar) {
+  function renderizar(dados, pag, acrescentar, aviso) {
     var ofertas = (dados && dados.offers) || [];
     var novos = ofertas.filter(function (o) {
       if (!o || o.itemId == null || vistos[o.itemId]) return false;
@@ -582,10 +637,9 @@ ACHADOS_CONTENT = """
     erro.hidden = true;
     var temMais = temMaisOfertas(dados);
     atualizarBotao(temMais);
-    var quando = dados.updatedAt ? new Date(dados.updatedAt) : null;
-    conferido.textContent = quando && !isNaN(quando)
-      ? "Preços conferidos às " + quando.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })
-      : "";
+    var hora = horaConferido(dados);
+    conferido.textContent = aviso ||
+      (hora ? "Preços conferidos às " + hora : "");
     return temMais;
   }
 
@@ -615,18 +669,38 @@ ACHADOS_CONTENT = """
     chips.forEach(function (c) {
       c.classList.toggle("ativo", c.getAttribute("data-keyword") === keyword);
     });
-    carregando();
+    var cache = lerCache(keyword);
+    if (cache) {
+      // Mostra já as ofertas guardadas e atualiza em segundo plano.
+      var horaCache = horaConferido(cache);
+      renderizar(cache, 1, false,
+        "Atualizando ofertas..." +
+        (horaCache ? " Preços conferidos às " + horaCache +
+          ", podem ter mudado." : ""));
+    } else {
+      carregando();
+    }
     var minhaRodada = rodada;
     var req = novaRequisicao(keyword, 1, minhaRodada);
     requisicaoAtual = req;
     req.promessa.then(function (dados) {
       if (minhaRodada !== rodada) return;
       requisicaoAtual = null;
+      vistos = {};
       agendarPreBusca(renderizar(dados, 1, false));
     }).catch(function () {
       if (minhaRodada !== rodada) return;
       requisicaoAtual = null;
-      falhou();
+      if (cache) {
+        var hora = horaConferido(cache);
+        conferido.textContent =
+          "Mostrando ofertas guardadas" +
+          (hora ? " — preços conferidos às " + hora +
+            ", podem ter mudado." : ".");
+        erro.hidden = true;
+      } else {
+        falhou();
+      }
     });
   }
 
