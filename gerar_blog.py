@@ -138,6 +138,42 @@ FOOT = """
 
 POSTS = [
     {
+        "slug": "fire-tv-stick-4k-select",
+        "img": "/img-fire-tv-stick-4k-select.jpg",
+        "date": "16 de dezembro de 2026",
+        "date_iso": "2026-12-16",
+        "title": "Fire TV Stick 4K Select vale a pena? O que ele faz — e o que ele não faz",
+        "desc": "Imagem 4K, Alexa no controle e os principais streamings numa TV com HDMI. Veja pra quem o Fire TV Stick 4K Select vale a pena e os pontos de atenção do sistema Vega OS.",
+        "excerpt": "Ele transforma uma TV com HDMI em smart TV 4K, com Alexa no controle. Mas tem um detalhe importante sobre os aplicativos que você precisa saber antes de comprar.",
+        "product": f"{STORE}/produto/wztquSgI9TymkaTGDF9v",
+        "cta_title": "Quer o seu Fire TV Stick 4K Select?",
+        "cta_text": "O Fire TV Stick 4K Select está na Filipe Importados — confira o preço atual na página do produto. O frete e o prazo são confirmados no seu WhatsApp depois da compra.",
+        "body": """
+<p>Sua TV é boa, mas o sistema dela é lento, travou no tempo ou nem é smart? É pra isso que serve o <strong>Fire TV Stick 4K Select</strong>: um aparelhinho do tamanho de um pendrive grande que entra na entrada HDMI da TV e coloca os principais aplicativos de streaming nela, com imagem em 4K e comando de voz pela Alexa. Mas ele tem um detalhe importante que muita gente só descobre depois de comprar — e é justamente isso que você vai ver aqui.</p>
+<h2>O que é o Fire TV Stick 4K Select</h2>
+<p>É o aparelho de streaming da Amazon com 8GB de armazenamento e Wi-Fi 5, que acompanha o controle remoto com Alexa: você aperta o botão do microfone e pede o filme ou a série falando, sem digitar. O controle também liga a TV e ajusta o volume em TVs compatíveis, então dá pra deixar o controle antigo guardado. Na loja, ele é anunciado com acesso a aplicativos como Prime Video, Netflix, Disney+ e YouTube — lembrando que as assinaturas desses serviços não vêm inclusas.</p>
+<ul>
+<li><strong>Imagem em 4K</strong>, com HDR10, HDR10+ e HLG pra deixar cor e contraste mais vivos em conteúdo compatível.</li>
+<li><strong>Alexa no controle:</strong> buscar filme, abrir aplicativo e controlar a reprodução falando.</li>
+<li><strong>8GB de armazenamento</strong> pra instalar os aplicativos de streaming.</li>
+<li><strong>Wi-Fi 5</strong> (2,4 GHz e 5 GHz) pra conectar na internet da casa.</li>
+</ul>
+<h2>Pra quem vale a pena</h2>
+<p>Pra quem tem uma TV com entrada HDMI — principalmente TV 4K com sistema lento ou antigo — e assiste aos streamings mais conhecidos. Ele resolve a parte de aplicativo sem você precisar trocar de TV, e o comando de voz ajuda muito quem não gosta de ficar digitando nome de filme com as setinhas do controle. Também é prático pra levar em viagem e usar na TV do hotel ou da casa de praia, desde que tenha HDMI e Wi-Fi.</p>
+<h2>Pontos de atenção</h2>
+<ul>
+<li><strong>O sistema é o Vega OS, da própria Amazon — não é Android.</strong> Só dá pra instalar os aplicativos da loja da Amazon: não instala aplicativo de fora, nem por APK. Nem todo aplicativo que existe pra Android tem versão pra ele, então, se você depende de algum aplicativo específico ou menos conhecido, confirme se ele existe pra esse aparelho antes de comprar.</li>
+<li><strong>Não tem Dolby Vision.</strong> O HDR dele é HDR10, HDR10+ e HLG. Se a sua TV e o seu plano de streaming são focados em Dolby Vision, esse modelo não aproveita esse formato.</li>
+<li><strong>Os 8GB são apertados:</strong> parte do espaço já vem ocupada pelo sistema, então não é aparelho pra encher de aplicativo. Pra quem usa os streamings principais, resolve.</li>
+<li><strong>Wi-Fi 5, sem entrada de cabo de rede.</strong> Pra assistir em 4K sem travar, a internet precisa ser boa e o sinal do roteador precisa chegar bem até a TV.</li>
+<li><strong>4K de verdade depende do conjunto:</strong> a TV precisa ser 4K, o filme ou série precisa estar em 4K e o seu plano do streaming precisa incluir essa qualidade.</li>
+<li>O frete e o prazo são <strong>confirmados no seu WhatsApp</strong> depois da compra.</li>
+</ul>
+<h2>Vale a pena?</h2>
+<p>Vale pra quem quer dar vida nova a uma TV com HDMI e assiste aos streamings mais conhecidos: imagem 4K, Alexa no controle e instalação simples, sem trocar de TV. Não vale pra quem precisa instalar aplicativo de fora da loja da Amazon ou faz questão de Dolby Vision — nesse caso, procure outro modelo antes de gastar. Se o seu uso é o básico bem feito, confira o preço atual na loja e, se ficar alguma dúvida sobre aplicativo ou compatibilidade, chama no WhatsApp antes de fechar.</p>
+""",
+    },
+    {
         "slug": "lattafa-yara",
         "img": "/img-lattafa-yara.jpg",
         "date": "14 de dezembro de 2026",
