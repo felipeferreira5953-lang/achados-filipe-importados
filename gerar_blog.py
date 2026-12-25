@@ -105,6 +105,7 @@ HEAD = """<!DOCTYPE html>
 <meta property="og:image" content="https://achados-filipe-importados.vercel.app{og_image}">
 <meta property="og:url" content="{page_url}">
 <link rel="canonical" href="{page_url}">
+<link rel="preconnect" href="https://www.googletagmanager.com">
 <link rel="stylesheet" href="/style.css">
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -119,7 +120,7 @@ HEAD = """<!DOCTYPE html>
 <body>
 <header>
   <div class="wrap header-in">
-    <a class="logo" href="/"><img src="/icon-512.png" alt="Panda, mascote da Filipe Importados">Achados <span>Filipe Importados</span></a>
+    <a class="logo" href="/"><img src="/panda-208.jpg" alt="Panda, mascote da Filipe Importados" width="36" height="36" decoding="async">Achados <span>Filipe Importados</span></a>
     <a class="btn btn-pequeno" href="{store}" target="_blank" rel="noopener">Ir pra loja</a>
   </div>
 </header>
@@ -132,11 +133,158 @@ FOOT = """
     Preços e disponibilidade podem mudar: confira o valor atual na página do produto.
   </div>
 </footer>
+<button id="topo" type="button" aria-label="Voltar ao topo" style="display:none;position:fixed;right:16px;bottom:16px;width:48px;height:48px;border:0;border-radius:50%;background:#0b5ed7;color:#fff;font-size:22px;font-weight:800;box-shadow:0 8px 22px rgba(11,94,215,.35);cursor:pointer;z-index:20">↑</button>
 </body>
 </html>
 """
 
 POSTS = [
+    {
+        "slug": "redmi-watch-6-active",
+        "img": "/img-redmi-watch-6-active.jpg",
+        "date": "25 de dezembro de 2026",
+        "date_iso": "2026-12-25",
+        "title": "Smartwatch Xiaomi Redmi Watch 6 Active vale a pena? Tela AMOLED e bateria de até 18 dias",
+        "desc": "Tela AMOLED de 1,85 polegada, chamadas por Bluetooth, mais de 140 modos esportivos e bateria de até 18 dias em uso leve. Veja pra quem o Redmi Watch 6 Active vale a pena e os pontos de atenção.",
+        "excerpt": "O smartwatch da Xiaomi com tela AMOLED grande e brilhante, chamadas pelo pulso e bateria que dura dias — sem precisar carregar toda noite. Mas os 18 dias têm condição, e o IP68 também.",
+        "product": f"{STORE}/produto/J1AKw4nyYbuEmRIVll1P",
+        "cta_title": "Quer o seu Redmi Watch 6 Active?",
+        "cta_text": "O smartwatch Xiaomi Redmi Watch 6 Active na cor preta está na Filipe Importados — confira o preço atual na página do produto. O frete e o prazo são confirmados no seu WhatsApp depois da compra.",
+        "body": """
+<p>Se você quer um smartwatch completo, mas não quer viver com o carregador na tomada, o <strong>Xiaomi Redmi Watch 6 Active</strong> é um dos nomes que mais aparecem na pesquisa. Na Filipe Importados ele está na cor preta, importado do Paraguai. O destaque dele é o conjunto: tela AMOLED grande, chamadas pelo pulso e bateria de vários dias. Mas tem dois detalhes que você precisa entender antes de comprar — o que significam os "até 18 dias" de bateria e o que o IP68 permite de verdade.</p>
+<h2>O que é o Redmi Watch 6 Active</h2>
+<p>É o smartwatch da linha Redmi, da Xiaomi, com sistema Xiaomi HyperOS e conexão Bluetooth 5.3. Ele funciona com celular Android 8.0 ou mais novo e iPhone com iOS 14.0 ou mais novo. Na caixa vêm o relógio, o cabo de carregamento magnético e o manual. Na prática:</p>
+<ul>
+<li><strong>Tela AMOLED quadrada de 1,85 polegada</strong>, com resolução de 390 × 450 pixels e brilho de até 1.200 nits — é o tipo de tela com preto de verdade e leitura boa mesmo com luz forte. Ela também pode ficar sempre ligada (Always-On Display), como o mostrador de um relógio comum.</li>
+<li><strong>Chamadas por Bluetooth:</strong> com o celular por perto, dá pra atender e falar pelo próprio relógio, que tem alto-falante.</li>
+<li><strong>Mais de 140 modos esportivos</strong> e monitoramento de saúde e sono, pra acompanhar treino, passos e descanso no dia a dia.</li>
+<li><strong>Bateria de 470mAh:</strong> até 18 dias em uso leve, até 12 dias em uso normal e até 6 dias em uso intenso, segundo os testes da Xiaomi.</li>
+<li><strong>Leve e fino:</strong> são 26 gramas sem a pulseira e 9,9mm de espessura, então ele não pesa no pulso nem enrosca na manga.</li>
+<li><strong>Resistência IP68</strong> contra poeira e água, dentro das condições do teste.</li>
+</ul>
+<h2>Pra quem vale a pena</h2>
+<p>Pra quem quer tela bonita e grande, notificação e chamada no pulso, acompanhamento de treino e sono — e, principalmente, pra quem não quer carregar o relógio toda noite. Se você já usa celular Xiaomi, a integração é natural; se usa outro Android ou iPhone compatível, ele também funciona. É um relógio pensado pro dia a dia inteiro: trabalho, treino e rua, sem aquela preocupação de bateria acabando no meio do dia.</p>
+<h2>Pontos de atenção</h2>
+<ul>
+<li><strong>Os 18 dias são em uso leve:</strong> é o número máximo do teste da Xiaomi, com brilho baixo e vários monitoramentos desligados. No uso normal, a própria Xiaomi fala em até 12 dias; com a tela sempre ligada e tudo monitorando, cai pra até 6 dias. Continua sendo muita bateria — mas não conte com 18 dias usando tudo no máximo.</li>
+<li><strong>IP68 não é relógio de piscina:</strong> ele aguenta poeira, suor, chuva e respingos do dia a dia, mas a Xiaomi deixa claro que ele não é feito pra banho, sauna, água quente nem esporte aquático de velocidade. Pra nadar, procure um modelo com certificação própria pra natação.</li>
+<li><strong>A caixa é de plástico</strong> com revestimento de aparência metálica. É leve e confortável, mas não espere o peso e a sensação de um relógio de metal ou de grife.</li>
+<li><strong>Chamada pelo pulso precisa do celular por perto:</strong> a ligação é por Bluetooth, então o relógio não substitui o celular longe de você.</li>
+<li><strong>Medições de saúde são orientativas:</strong> servem pra acompanhar sua rotina, não substituem exame nem avaliação médica.</li>
+<li>O frete e o prazo são <strong>confirmados no seu WhatsApp</strong> depois da compra.</li>
+</ul>
+<h2>Vale a pena?</h2>
+<p>Vale pra quem quer um smartwatch completo de verdade — tela AMOLED grande e brilhante, chamadas no pulso, esporte e sono monitorados — com bateria que dura dias, não horas. Não vale pra quem quer relógio pra nadar ou faz questão de caixa de metal. Sabendo o que os números significam, o Redmi Watch 6 Active entrega muito pelo que custa. Confira o preço atual na loja e, se ficar alguma dúvida, chama no WhatsApp.</p>
+""",
+    },
+    {
+        "slug": "lattafa-eclaire",
+        "img": "/img-lattafa-eclaire.jpg",
+        "date": "23 de dezembro de 2026",
+        "date_iso": "2026-12-23",
+        "title": "Perfume Lattafa Eclaire vale a pena? Como é o cheiro do árabe de caramelo e leite",
+        "desc": "Caramelo, leite, açúcar, mel e baunilha: como cheira o Lattafa Eclaire Eau de Parfum 100ml, pra quem vale a pena e os pontos de atenção antes de comprar.",
+        "excerpt": "O perfume árabe de caramelo e leite que virou febre, em frasco de 100ml: doce de confeitaria, cremoso e marcante. Veja como ele cheira e pra quem ele combina.",
+        "product": f"{STORE}/produto/DdWu9GnCGXX8xgo80ajF",
+        "cta_title": "Quer o seu Lattafa Eclaire?",
+        "cta_text": "O Lattafa Eclaire Eau de Parfum de 100ml está na Filipe Importados — confira o preço atual na página do produto. O frete e o prazo são confirmados no seu WhatsApp depois da compra.",
+        "body": """
+<p>Se você gosta de perfume doce, provavelmente já ouviu falar do <strong>Lattafa Eclaire</strong>. Lançado em 2024, ele virou um dos perfumes árabes femininos mais comentados do Brasil, com cheiro de confeitaria: caramelo, leite, açúcar, mel e baunilha. Mas vale a pena comprar o frasco de 100ml? Vamos ao que importa: como ele cheira de verdade e pra quem ele funciona.</p>
+<h2>O que é o Lattafa Eclaire</h2>
+<p>O Eclaire é um Eau de Parfum feminino de 100ml da Lattafa, marca de perfumaria dos Emirados Árabes Unidos. O nome vem do éclair, o doce francês — e a proposta é exatamente essa: um perfume gourmand, daqueles que cheiram a sobremesa. Não confunda com as versões que vieram depois, como Eclaire Pistache e Eclaire Banoffi, que são perfumes diferentes. O que está na loja é o Eclaire clássico.</p>
+<h2>Como ele cheira</h2>
+<ul>
+<li><strong>Abertura:</strong> caramelo, leite e açúcar — doce e cremoso logo na primeira borrifada, com aquele cheiro de leite caramelizado.</li>
+<li><strong>Coração:</strong> mel e flores brancas — o mel dá corpo ao doce, e as flores brancas entram discretas pra não deixar tudo só açúcar.</li>
+<li><strong>Fundo:</strong> baunilha, praliné e almíscar — quente e macio, é o que fica na pele e na roupa depois.</li>
+</ul>
+<p>Na prática, o Eclaire é um perfume bem doce e cremoso, de presença marcante. Por ser Eau de Parfum, a concentração é alta: poucas borrifadas já resolvem, e exagerar pode ficar enjoativo pra você e pra quem está perto.</p>
+<h2>Pra quem vale a pena</h2>
+<p>Pra quem ama perfume doce, baunilhado e com cheiro de sobremesa — principalmente pra noite, encontro e dias mais frios, quando esse tipo de fragrância combina mais. Se você já gosta de perfumes árabes doces como o Yara ou o Khamrah, o Eclaire segue a mesma família, só que com o caramelo e o leite no centro.</p>
+<h2>Pontos de atenção</h2>
+<ul>
+<li>Ele é <strong>muito doce</strong>: se você prefere perfume fresco, cítrico ou bem leve pro dia a dia, o Eclaire provavelmente não é o seu estilo.</li>
+<li>Em <strong>dia muito quente</strong> ou ambiente fechado, maneire nas borrifadas — caramelo e leite em excesso podem cansar.</li>
+<li>Confira a <strong>versão</strong> antes de comprar em qualquer lugar: Eclaire Pistache e Eclaire Banoffi cheiram diferente. Este é o clássico, de caramelo e leite.</li>
+<li>O frete e o prazo são <strong>confirmados no seu WhatsApp</strong> depois da compra.</li>
+</ul>
+<h2>Vale a pena?</h2>
+<p>Vale pra quem quer um perfume árabe doce e marcante, em frasco grande de 100ml, sem pagar preço de grife europeia. O Eclaire fez fama porque entrega exatamente o que promete: cheiro de caramelo, leite e baunilha, com presença de verdade. Não vale pra quem procura perfume leve e fresco pro calor do dia a dia. Se o perfil combina com você, confira o preço atual na loja e, se ficar alguma dúvida, chama no WhatsApp.</p>
+""",
+    },
+    {
+        "slug": "jbl-go-5",
+        "img": "/img-jbl-go-5.jpg",
+        "date": "21 de dezembro de 2026",
+        "date_iso": "2026-12-21",
+        "title": "Caixa de som JBL Go 5 vale a pena? Bateria, IP68 e o que ela não faz",
+        "desc": "Bluetooth 6.0, proteção IP68, até 10 horas de bateria com Playtime Boost e iluminação na borda. Veja pra quem a JBL Go 5 vale a pena e os pontos de atenção.",
+        "excerpt": "A caixinha da JBL que cabe na palma da mão, aguenta água, poeira e queda, e toca até 10 horas. Mas é caixa pequena — veja o que esperar dela sem ilusão.",
+        "product": f"{STORE}/produto/53zF6YsnXE3Xev0IlS0f",
+        "cta_title": "Quer a sua JBL Go 5?",
+        "cta_text": "A caixa de som JBL Go 5 Bluetooth na cor rosa está na Filipe Importados — confira o preço atual na página do produto. O frete e o prazo são confirmados no seu WhatsApp depois da compra.",
+        "body": """
+<p>A <strong>JBL Go 5</strong> é aquela caixinha de som que cabe na palma da mão e vai pra qualquer lugar: quarto, piscina, praia, mochila. Na Filipe Importados ela está na cor rosa, importada do Paraguai. Mas caixa pequena tem limite — e é isso que você precisa saber antes de comprar: o que ela entrega de verdade e onde ela não faz milagre.</p>
+<h2>O que é a JBL Go 5</h2>
+<p>É a caixa de som Bluetooth ultraportátil da JBL, com 230 gramas e alto-falante de 45mm com potência de 4,8W RMS. Na prática:</p>
+<ul>
+<li><strong>Bluetooth 6.0</strong> pra conectar no celular, tablet ou notebook, e aplicativo JBL Portable pra ajustar o som.</li>
+<li><strong>Proteção IP68</strong> contra água e poeira, com corpo resistente a quedas — feita pra usar perto da piscina, na praia e sem medo de chuva.</li>
+<li><strong>Bateria de até 8 horas</strong> de música, que chega a <strong>até 10 horas com o Playtime Boost</strong> ligado. A recarga é por USB-C e leva cerca de 3 horas.</li>
+<li><strong>Iluminação ambiente na borda</strong>, com temas de luz que também avisam ligação, pareamento e bateria fraca.</li>
+<li><strong>AirTouch e Auracast:</strong> encostando duas Go 5, elas viram um par estéreo (esquerda e direita); com Auracast, dá pra ligar várias caixas JBL compatíveis tocando juntas.</li>
+<li><strong>Áudio por USB-C</strong> sem perda de qualidade, quando o aplicativo e o conteúdo que você ouve são compatíveis com esse formato.</li>
+</ul>
+<h2>Pra quem vale a pena</h2>
+<p>Pra quem quer som portátil de verdade: ouvir música no quarto, no banho, na área da piscina, no churrasco pequeno ou levar na viagem sem ocupar espaço. Também é um presente certeiro na cor rosa — pequena, bonita e de marca conhecida. Se um dia quiser som estéreo, é só juntar uma segunda Go 5 pelo AirTouch.</p>
+<h2>Pontos de atenção</h2>
+<ul>
+<li><strong>Ela é pequena, e o som acompanha o tamanho:</strong> são 4,8W RMS. Pra ambiente pequeno e uso pessoal, resolve muito bem; pra animar festa grande ou encher um quintal, procure uma caixa maior da linha JBL.</li>
+<li><strong>As 10 horas são o teto, não a regra:</strong> são até 8 horas de música, mais 2 com o Playtime Boost. Volume alto e iluminação ligada comem bateria mais rápido.</li>
+<li><strong>O cabo USB-C não acompanha a caixa:</strong> vem a Go 5, o guia rápido e o cartão de garantia. Você usa o cabo USB-C que já tem em casa pra carregar.</li>
+<li><strong>Sem entrada auxiliar (P2):</strong> a conexão é por Bluetooth ou pelo cabo USB-C. Se o seu aparelho só tem saída de fone, ela não serve pra você.</li>
+<li><strong>Estéreo e Auracast pedem companhia:</strong> o AirTouch precisa de uma segunda Go 5, e o Auracast, de outras caixas JBL compatíveis.</li>
+<li>O frete e o prazo são <strong>confirmados no seu WhatsApp</strong> depois da compra.</li>
+</ul>
+<h2>Vale a pena?</h2>
+<p>Vale pra quem quer a caixinha portátil completa: som JBL, proteção IP68 pra água, poeira e queda, bateria pro dia inteiro e um tamanho que vai na mochila sem pesar. Não vale pra quem procura volume de festa — aí o caminho é uma caixa maior. Sabendo o que ela é, a Go 5 é das melhores da categoria. Confira o preço atual na loja e, se ficar alguma dúvida, chama no WhatsApp.</p>
+""",
+    },
+    {
+        "slug": "lattafa-khamrah",
+        "img": "/img-lattafa-khamrah.jpg",
+        "date": "18 de dezembro de 2026",
+        "date_iso": "2026-12-18",
+        "title": "Perfume Lattafa Khamrah vale a pena? Como é o cheiro do árabe de canela e tâmaras",
+        "desc": "Canela, tâmaras, praliné e baunilha: como cheira o Lattafa Khamrah Eau de Parfum 100ml, pra quem vale a pena e os pontos de atenção antes de comprar.",
+        "excerpt": "Um dos perfumes árabes mais famosos do Brasil, em frasco de 100ml: doce, quente e especiado, com canela e tâmaras. Veja como ele cheira e pra quem ele combina.",
+        "product": f"{STORE}/produto/PpURos9JM9SYNmQkQRyU",
+        "cta_title": "Quer o seu Lattafa Khamrah?",
+        "cta_text": "O Lattafa Khamrah Eau de Parfum de 100ml está na Filipe Importados — confira o preço atual na página do produto. O frete e o prazo são confirmados no seu WhatsApp depois da compra.",
+        "body": """
+<p>Se você já pesquisou perfume árabe, com certeza esbarrou no <strong>Lattafa Khamrah</strong>. Ele é um dos nomes mais comentados da perfumaria árabe no Brasil: doce, quente e especiado, com cheiro de canela e tâmaras. Mas vale a pena comprar o frasco grande de 100ml? Vamos ao que importa: como ele cheira de verdade e pra quem ele funciona.</p>
+<h2>O que é o Lattafa Khamrah</h2>
+<p>O Khamrah é um Eau de Parfum unissex de 100ml da Lattafa, marca de perfumaria dos Emirados Árabes Unidos, lançado em 2022. É o clássico da linha — depois dele a Lattafa lançou o Khamrah Qahwa, que é outro perfume, com café na composição. O que está na loja é o clássico, sem café.</p>
+<h2>Como ele cheira</h2>
+<ul>
+<li><strong>Abertura:</strong> canela, noz-moscada e bergamota — especiado quente logo na primeira borrifada, com um toque cítrico leve pra não ficar pesado de cara.</li>
+<li><strong>Coração:</strong> tâmaras, praliné e tuberosa — é aqui que ele fica doce e cremoso, com aquele cheiro de sobremesa que fez o Khamrah ficar famoso.</li>
+<li><strong>Fundo:</strong> baunilha, fava tonka, benjoim, mirra e madeiras — quente, resinoso e confortável, é o que fica na pele e na roupa depois.</li>
+</ul>
+<p>Na prática, o Khamrah é um perfume doce e quente, de presença marcante. Por ser Eau de Parfum, a concentração é alta: poucas borrifadas já resolvem, e exagerar pode incomodar quem está perto.</p>
+<h2>Pra quem vale a pena</h2>
+<p>Pra quem gosta de perfume doce, especiado e marcante, principalmente pra noite, encontro e dias mais frios. Como é unissex, funciona pra homens e mulheres que curtem esse perfil quente de canela e baunilha. Se você conheceu o Khamrah na miniatura do nosso kit de perfumes árabes e gostou, este é o frasco grande dele.</p>
+<h2>Pontos de atenção</h2>
+<ul>
+<li>Ele é <strong>doce, quente e intenso</strong>: se você prefere perfume fresco, cítrico ou bem leve pro dia a dia, o Khamrah pode não ser o seu estilo.</li>
+<li>Em <strong>dia muito quente</strong> ou ambiente fechado, maneire nas borrifadas — perfume árabe tem presença, e esse em especial.</li>
+<li>Confira a <strong>versão</strong> antes de comprar em qualquer lugar: o Khamrah Qahwa tem café e cheira diferente. Este é o clássico, de tâmaras e canela.</li>
+<li>O frete e o prazo são <strong>confirmados no seu WhatsApp</strong> depois da compra.</li>
+</ul>
+<h2>Vale a pena?</h2>
+<p>Vale pra quem quer um perfume árabe doce e marcante, em frasco grande de 100ml, sem pagar preço de grife europeia. O Khamrah fez fama porque entrega exatamente isso: cheiro quente de canela, tâmaras e baunilha, com presença de verdade. Não vale pra quem procura perfume leve e fresco pro calor do dia a dia. Se o perfil combina com você, confira o preço atual na loja e, se ficar alguma dúvida, chama no WhatsApp.</p>
+""",
+    },
     {
         "slug": "fire-tv-stick-4k-select",
         "img": "/img-fire-tv-stick-4k-select.jpg",
@@ -363,19 +511,29 @@ POSTS = [
     },
 ]
 
+JS_TOPO = """<script>
+// JavaScript leve, sem biblioteca: botão voltar ao topo (só aparece depois de rolar).
+(function () {
+  var b = document.getElementById('topo');
+  addEventListener('scroll', function () { b.style.display = scrollY > 600 ? 'block' : 'none'; }, { passive: true });
+  b.addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
+})();
+</script>
+"""
+
 def page(title, desc, og_title, og_type, og_image, content, slug=""):
     page_url = "https://achados-filipe-importados.vercel.app/" + (slug + ".html" if slug else "")
     return (HEAD.format(title=title, desc=desc, og_title=og_title,
                         og_type=og_type, og_image=og_image, store=STORE, page_url=page_url)
             + content
-            + FOOT.format(store=STORE, whats=WHATS))
+            + FOOT.format(store=STORE, whats=WHATS).replace('</body>', JS_TOPO + '</body>'))
 
 # index
 cards = ""
 for p in POSTS:
     cards += f"""
       <article class="post-card">
-        <a href="/{p['slug']}.html"><img src="{p['img']}" alt="{p['title']}" loading="lazy"></a>
+        <a href="/{p['slug']}.html"><img src="{p['img']}" alt="{p['title']}" loading="lazy" decoding="async"></a>
         <div class="corpo">
           <p class="data">{p.get('date', DATE)}</p>
           <h2><a href="/{p['slug']}.html">{p['title']}</a></h2>
@@ -393,7 +551,7 @@ index_content = f"""
 </div>
 <div class="wrap">
   <a class="banner-achados" href="/achados-shopee.html">
-    <img src="/icon-512.png" alt="Panda, mascote da Filipe Importados">
+    <img src="/panda-208.jpg" alt="Panda, mascote da Filipe Importados" width="56" height="56" loading="lazy" decoding="async">
     <span><strong>Achados Shopee</strong><span>Ofertas do dia garimpadas pra você, com preço conferido</span></span>
     <span class="seta">→</span>
   </a>
@@ -413,7 +571,7 @@ with open(f"{BLOG}/index.html", "w", encoding="utf-8") as f:
 ACHADOS_CONTENT = """
 <div class="wrap">
   <div class="achados-hero">
-    <img class="panda" src="/icon-512.png" alt="Panda, mascote da Filipe Importados">
+    <img class="panda" src="/panda-208.jpg" alt="Panda, mascote da Filipe Importados" width="104" height="104" decoding="async">
     <h1>Achados Shopee</h1>
     <p>O panda garimpou as ofertas do momento na Shopee pra você: fone, smartwatch, perfume, tênis e utilidades pra casa, sempre com o preço conferido.</p>
   </div>
@@ -812,7 +970,7 @@ for p in POSTS:
   <article>
     <p class="data">{p.get('date', DATE)} · Achados Filipe Importados</p>
     <h1>{p['title']}</h1>
-    <img class="capa" src="{p['img']}" alt="{p['title']}">
+    <img class="capa" src="{p['img']}" alt="{p['title']}" fetchpriority="high" decoding="async">
     {p['body']}
     <div class="cta">
       <h2>{p['cta_title']}</h2>
